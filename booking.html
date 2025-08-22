@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ระบบจองห้องประชุม</title>
+  <style>
+    body {
+      font-family: "Prompt", sans-serif;
+      background: linear-gradient(135deg, #e6f0ff, #f7f9fc);
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 850px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #003366;
+      margin-bottom: 25px;
+    }
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: bold;
+      color: #333;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    .row {
+      display: flex;
+      gap: 20px;
+    }
+    .row .col {
+      flex: 1;
+    }
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #0052cc, #003366);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      font-size: 16px;
+      border-radius: 12px;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn-submit:hover {
+      background: linear-gradient(135deg, #003366, #002244);
+      transform: scale(1.02);
+    }
+    .note {
+      font-size: 13px;
+      color: #666;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📅 ระบบจองห้องประชุม</h1>
+    <form>
+      <!-- ข้อมูลผู้จอง -->
+      <label>ชื่อผู้จอง</label>
+      <input type="text" name="booker" placeholder="กรอกชื่อ-นามสกุล" required>
+
+      <label>ตำแหน่ง</label>
+      <input type="text" name="position" placeholder="เช่น ผู้จัดการฝ่ายการตลาด" required>
+
+      <label>อีเมล (Gmail สำหรับแจ้งเตือน)</label>
+      <input type="email" name="email" placeholder="example@gmail.com" required>
+      <p class="note">* ใช้ Gmail เพื่อรับการแจ้งเตือนอัตโนมัติ</p>
+
+      <!-- รายการเข้าร่วม -->
+      <label>รายชื่อผู้เข้าร่วม</label>
+      <textarea name="participants" placeholder="กรอกรายชื่อผู้เข้าร่วม เช่น นาย ก, นางสาว ข"></textarea>
+
+      <!-- ข้อมูลห้องประชุม -->
+      <div class="row">
+        <div class="col">
+          <label>ชื่อห้องประชุม</label>
+          <select name="room" required>
+            <option value="">-- เลือกห้องประชุม --</option>
+            <option>ห้อง A (20 ที่นั่ง)</option>
+            <option>ห้อง B (50 ที่นั่ง)</option>
+            <option>ห้อง C (100 ที่นั่ง)</option>
+          </select>
+        </div>
+        <div class="col">
+          <label>จำนวนผู้เข้าร่วมโดยประมาณ</label>
+          <input type="number" name="attendees" min="1" placeholder="จำนวนคน">
+        </div>
+      </div>
+
+      <!-- เวลา -->
+      <div class="row">
+        <div class="col">
+          <label>วันที่</label>
+          <input type="date" name="date" required>
+        </div>
+        <div class="col">
+          <label>เวลาเริ่ม</label>
+          <input type="time" name="start_time" required>
+        </div>
+        <div class="col">
+          <label>เวลาสิ้นสุด</label>
+          <input type="time" name="end_time" required>
+        </div>
+      </div>
+
+      <!-- รายละเอียดเพิ่มเติม -->
+      <label>หัวข้อการประชุม</label>
+      <input type="text" name="topic" placeholder="เช่น แผนกลยุทธ์ Q4">
+
+      <label>วาระการประชุม / รายละเอียด</label>
+      <textarea name="agenda" placeholder="กรอกรายละเอียดการประชุม..."></textarea>
+
+      <!-- อุปกรณ์เสริม -->
+      <label>อุปกรณ์ที่ต้องการ</label>
+      <select name="equipment" multiple>
+        <option>โปรเจคเตอร์</option>
+        <option>ไมโครโฟน</option>
+        <option>ระบบ Video Conference</option>
+        <option>ไวท์บอร์ด</option>
+      </select>
+      <p class="note">* กด Ctrl (หรือ Command) เพื่อเลือกหลายตัวเลือก</p>
+
+      <!-- ปุ่มกด -->
+      <button type="submit" class="btn-submit">✅ ยืนยันการจอง</button>
+    </form>
+  </div>
+</body>
+</html>
